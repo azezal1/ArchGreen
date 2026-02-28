@@ -2,13 +2,35 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  margin: 0;
-  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
-    Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  @apply bg-background-light dark:bg-background-dark;
+/* Premium Font Loading */
+@import url('https://rsms.me/inter/inter.css');
+
+@supports (font-variation-settings: normal) {
+  html { font-family: 'Inter var', sans-serif; }
+}
+
+@layer base {
+  * {
+    @apply border-neutral-200 dark:border-neutral-800;
+  }
+  
+  body {
+    margin: 0;
+    @apply font-sans antialiased;
+    @apply bg-neutral-50 dark:bg-neutral-950;
+    @apply text-neutral-900 dark:text-neutral-50;
+    @apply transition-colors duration-300;
+  }
+  
+  /* Smooth Scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  /* Selection Styling */
+  ::selection {
+    @apply bg-emerald-500/20 text-emerald-900 dark:text-emerald-100;
+  }
 }
 
 @layer utilities {
@@ -60,54 +82,254 @@ body {
     box-shadow: 0 0 0 5px rgba(52, 211, 153, 0.2);
   }
   
-  /* Glass Effects */
+  /* ============================================
+     PREMIUM GLASS MORPHISM SYSTEM
+     ============================================ */
+  
+  .glass-subtle {
+    @apply bg-white/40 dark:bg-neutral-900/40 backdrop-blur-md border border-white/10 dark:border-neutral-800/50;
+  }
+  
   .glass {
-    @apply bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl border border-white/20;
+    @apply bg-white/60 dark:bg-neutral-900/60 backdrop-blur-xl border border-white/20 dark:border-neutral-800/60;
   }
   
   .glass-strong {
-    @apply bg-white/90 dark:bg-gray-800/90 backdrop-blur-2xl border border-white/30;
+    @apply bg-white/80 dark:bg-neutral-900/80 backdrop-blur-2xl border border-white/30 dark:border-neutral-800/70;
   }
   
-  /* Gradients */
-  .gradient-green-blue {
-    background: linear-gradient(135deg, #059669 0%, #3B82F6 100%);
+  .glass-card {
+    @apply glass rounded-2xl shadow-glass transition-all duration-300;
   }
   
-  .gradient-green-blue-animated {
-    background: linear-gradient(135deg, #059669, #10b981, #3B82F6, #6366f1);
-    background-size: 400% 400%;
-    animation: gradient 8s ease infinite;
+  .glass-card-hover {
+    @apply glass-card hover:shadow-glass-lg hover:scale-[1.02] hover:-translate-y-1;
   }
   
-  /* Shimmer Effect */
-  .shimmer-bg {
-    background: linear-gradient(90deg, #f0f0f0 0%, #e0e0e0 50%, #f0f0f0 100%);
+  /* ============================================
+     PREMIUM GRADIENT SYSTEM
+     ============================================ */
+  
+  .gradient-emerald-ocean {
+    background: linear-gradient(135deg, #10B981 0%, #0EA5E9 100%);
+  }
+  
+  .gradient-forest-emerald {
+    background: linear-gradient(135deg, #22C55E 0%, #10B981 100%);
+  }
+  
+  .gradient-ocean-deep {
+    background: linear-gradient(135deg, #0EA5E9 0%, #0369A1 100%);
+  }
+  
+  .gradient-solar-warm {
+    background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+  }
+  
+  .gradient-eco-premium {
+    background: linear-gradient(135deg, #10B981 0%, #059669 50%, #0EA5E9 100%);
+    background-size: 200% 200%;
+  }
+  
+  .gradient-eco-animated {
+    @apply gradient-eco-premium animate-gradient-shift;
+  }
+  
+  .gradient-mesh-light {
+    background: 
+      radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.1) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, rgba(14, 165, 233, 0.1) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(34, 197, 94, 0.1) 0px, transparent 50%),
+      radial-gradient(at 0% 100%, rgba(245, 158, 11, 0.05) 0px, transparent 50%);
+  }
+  
+  .gradient-mesh-dark {
+    background: 
+      radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.15) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, rgba(14, 165, 233, 0.15) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(34, 197, 94, 0.15) 0px, transparent 50%),
+      radial-gradient(at 0% 100%, rgba(245, 158, 11, 0.08) 0px, transparent 50%);
+  }
+  
+  /* ============================================
+     SHIMMER & SKELETON EFFECTS
+     ============================================ */
+  
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.6) 50%,
+      transparent 100%
+    );
     background-size: 200% 100%;
-    animation: shimmer 2s infinite;
+    @apply animate-shimmer;
   }
   
-  .dark .shimmer-bg {
-    background: linear-gradient(90deg, #374151 0%, #4b5563 50%, #374151 100%);
-    background-size: 200% 100%;
+  .dark .shimmer {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.1) 50%,
+      transparent 100%
+    );
   }
   
-  /* Hover Effects */
+  .skeleton {
+    @apply bg-neutral-200 dark:bg-neutral-800 animate-skeleton rounded;
+  }
+  
+  /* ============================================
+     ELEVATION & HOVER SYSTEM
+     ============================================ */
+  
+  .hover-lift-sm {
+    @apply transition-all duration-200 ease-smooth;
+  }
+  
+  .hover-lift-sm:hover {
+    @apply -translate-y-0.5 shadow-elevation-2;
+  }
+  
   .hover-lift {
-    @apply transition-all duration-300;
+    @apply transition-all duration-300 ease-smooth;
   }
   
   .hover-lift:hover {
-    @apply -translate-y-2 shadow-lift-lg;
+    @apply -translate-y-1 shadow-elevation-3;
   }
   
-  /* Button Styles */
+  .hover-lift-lg {
+    @apply transition-all duration-300 ease-smooth;
+  }
+  
+  .hover-lift-lg:hover {
+    @apply -translate-y-2 shadow-elevation-4;
+  }
+  
+  .hover-glow-emerald {
+    @apply transition-all duration-300;
+  }
+  
+  .hover-glow-emerald:hover {
+    @apply shadow-glow-emerald-lg;
+  }
+  
+  /* ============================================
+     PREMIUM BUTTON SYSTEM
+     ============================================ */
+  
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 font-semibold rounded-xl;
+    @apply transition-all duration-200 ease-smooth;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2;
+    @apply disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none;
+  }
+  
   .btn-primary {
-    @apply px-6 py-3 bg-gradient-to-r from-primary-600 to-primary-500 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl hover:scale-105 active:scale-98 transition-all duration-200;
+    @apply btn bg-gradient-to-r from-emerald-600 to-emerald-500 text-white;
+    @apply shadow-elevation-2 hover:shadow-elevation-3 hover:scale-[1.02] active:scale-[0.98];
+    @apply focus-visible:ring-emerald-500;
   }
   
   .btn-secondary {
-    @apply px-6 py-3 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 font-semibold rounded-xl border-2 border-gray-300 dark:border-gray-600 hover:border-primary-500 hover:scale-105 active:scale-98 transition-all duration-200;
+    @apply btn glass-strong text-neutral-900 dark:text-neutral-50;
+    @apply hover:scale-[1.02] active:scale-[0.98];
+    @apply focus-visible:ring-emerald-500;
+  }
+  
+  .btn-ghost {
+    @apply btn bg-transparent text-neutral-700 dark:text-neutral-300;
+    @apply hover:bg-neutral-100 dark:hover:bg-neutral-800;
+    @apply focus-visible:ring-emerald-500;
+  }
+  
+  .btn-sm {
+    @apply px-4 py-2 text-sm;
+  }
+  
+  .btn-lg {
+    @apply px-8 py-4 text-lg;
+  }
+  
+  /* ============================================
+     BADGE & STATUS SYSTEM
+     ============================================ */
+  
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded-full;
+  }
+  
+  .badge-success {
+    @apply badge bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300;
+    @apply border border-emerald-200 dark:border-emerald-800;
+  }
+  
+  .badge-warning {
+    @apply badge bg-solar-100 dark:bg-solar-900/30 text-solar-700 dark:text-solar-300;
+    @apply border border-solar-200 dark:border-solar-800;
+  }
+  
+  .badge-error {
+    @apply badge bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300;
+    @apply border border-red-200 dark:border-red-800;
+  }
+  
+  .badge-info {
+    @apply badge bg-ocean-100 dark:bg-ocean-900/30 text-ocean-700 dark:text-ocean-300;
+    @apply border border-ocean-200 dark:border-ocean-800;
+  }
+  
+  /* ============================================
+     CARD SYSTEM
+     ============================================ */
+  
+  .card {
+    @apply glass-card p-6;
+  }
+  
+  .card-interactive {
+    @apply card cursor-pointer hover:shadow-elevation-3 hover:scale-[1.01] hover:-translate-y-1;
+    @apply transition-all duration-300 ease-smooth;
+  }
+  
+  .card-premium {
+    @apply relative overflow-hidden;
+    @apply bg-gradient-to-br from-white/90 to-white/70 dark:from-neutral-900/90 dark:to-neutral-900/70;
+    @apply backdrop-blur-2xl rounded-2xl shadow-elevation-3;
+    @apply border border-white/30 dark:border-neutral-800/70;
+  }
+  
+  /* ============================================
+     INPUT SYSTEM
+     ============================================ */
+  
+  .input {
+    @apply w-full px-4 py-3 rounded-xl;
+    @apply bg-white/50 dark:bg-neutral-900/50 backdrop-blur-xl;
+    @apply border border-neutral-300 dark:border-neutral-700;
+    @apply text-neutral-900 dark:text-neutral-50;
+    @apply placeholder:text-neutral-400 dark:placeholder:text-neutral-500;
+    @apply transition-all duration-200;
+    @apply focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent;
+  }
+  
+  /* ============================================
+     PROGRESS & LOADING
+     ============================================ */
+  
+  .progress-bar {
+    @apply relative h-2 bg-neutral-200 dark:bg-neutral-800 rounded-full overflow-hidden;
+  }
+  
+  .progress-fill {
+    @apply h-full bg-gradient-to-r from-emerald-500 to-ocean-500 rounded-full;
+    @apply transition-all duration-500 ease-smooth;
+  }
+  
+  .spinner {
+    @apply inline-block w-6 h-6 border-4 border-neutral-300 dark:border-neutral-700;
+    @apply border-t-emerald-500 rounded-full animate-spin-fast;
   }
 }
 

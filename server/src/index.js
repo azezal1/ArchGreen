@@ -11,6 +11,7 @@ const fileRoutes = require('./routes/fileRoutes');
 const commentRoutes = require('./routes/commentRoutes');
 const recommendationRoutes = require('./routes/recommendationRoutes');
 const analyticsRoutes = require('./routes/analyticsRoutes');
+const lmStudioRoutes = require('./routes/lmStudioRoutes');
 
 // Middleware
 const { errorHandler } = require('./middleware/errorMiddleware');
@@ -48,6 +49,7 @@ app.use('/api/files', authMiddleware, fileRoutes);
 app.use('/api/comments', authMiddleware, commentRoutes);
 app.use('/api/recommendations', authMiddleware, recommendationRoutes);
 app.use('/api/analytics', analyticsRoutes);
+app.use('/api/lm-studio', lmStudioRoutes);
 
 // Error Handler
 app.use(errorHandler);

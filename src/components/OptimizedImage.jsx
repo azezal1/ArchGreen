@@ -69,6 +69,11 @@ const OptimizedImage = ({
     const generateSrcSet = (baseSrc) => {
         if (!baseSrc) return '';
 
+        // If it's a data URI, return as is (no srcset needed)
+        if (baseSrc.startsWith('data:')) {
+            return '';
+        }
+
         // If it's an external URL or already has query params, return as is
         if (baseSrc.startsWith('http') || baseSrc.includes('?')) {
             return baseSrc;
@@ -97,7 +102,7 @@ const OptimizedImage = ({
 
     // Get WebP source if available
     const getWebPSrc = (originalSrc) => {
-        if (!originalSrc || originalSrc.startsWith('http')) return null;
+        if (!originalSrc || originalSrc.startsWith('http') || originalSrc.startsWith('data:')) return null;
 
         const ext = originalSrc.split('.').pop();
         if (ext === 'svg') return null; // Don't convert SVG

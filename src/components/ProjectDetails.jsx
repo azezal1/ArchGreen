@@ -401,7 +401,27 @@ ${Object.entries(credits).map(([creditId, credit]) => {
     );
   }
 
-  const categoryStats = Object.entries(project.credits).reduce((acc, [categoryId, credits]) => {
+  if (!project) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-gray-50 via-green-50/20 to-blue-50/20 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800 p-8">
+        <div className="max-w-7xl mx-auto">
+          <div className="glass-strong rounded-3xl p-12 text-center">
+            <AlertCircle className="w-16 h-16 mx-auto mb-4 text-gray-400" />
+            <h2 className="text-2xl font-bold text-gray-800 dark:text-white mb-2">Project Not Found</h2>
+            <p className="text-gray-600 dark:text-gray-400 mb-6">The project you're looking for doesn't exist or has been deleted.</p>
+            <button
+              onClick={() => navigate('/projects')}
+              className="btn-primary"
+            >
+              Back to Projects
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  const categoryStats = Object.entries(project.credits || {}).reduce((acc, [categoryId, credits]) => {
     if (!igbcCredits[categoryId]) return acc;
     const creditsArray = Object.values(credits);
     const completed = creditsArray.filter(c => c.status === 'Completed').length;

@@ -4,9 +4,20 @@
 
 /**
  * Generate placeholder image URL (for development)
+ * Uses inline SVG data URI to avoid external dependencies
  */
 export const getPlaceholderImage = (width = 400, height = 300, text = 'Project') => {
-  return `https://via.placeholder.com/${width}x${height}/059669/FFFFFF?text=${encodeURIComponent(text)}`;
+  // Create inline SVG placeholder
+  const svg = `
+    <svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg">
+      <rect width="100%" height="100%" fill="#10b981"/>
+      <text x="50%" y="50%" font-family="Arial, sans-serif" font-size="24" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">
+        ${text}
+      </text>
+    </svg>
+  `.trim();
+  
+  return `data:image/svg+xml;base64,${btoa(svg)}`;
 };
 
 /**

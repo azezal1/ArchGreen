@@ -48,7 +48,7 @@ function CircularProgress({ percentage, size = 80 }) {
   );
 }
 
-function ProjectCard({ project }) {
+function ProjectCard({ project, onDelete }) {
   const [showActions, setShowActions] = useState(false);
 
   const getStatusColor = (status) => {
@@ -63,6 +63,21 @@ function ProjectCard({ project }) {
         return 'bg-gradient-to-r from-purple-500 to-pink-500';
       default:
         return 'bg-gray-500';
+    }
+  };
+
+  const handleDelete = async (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    
+    if (window.confirm(`Are you sure you want to delete "${project.name}"? This action cannot be undone.`)) {
+      try {
+        await projectApi.delete(project._id);
+        onDelete(project._id);
+      } catch (error) {
+        console.error('Error deleting project:', error);
+        alert('Failed to delete project. Please try again.');
+      }
     }
   };
 
@@ -107,6 +122,7 @@ function ProjectCard({ project }) {
             <Edit size={20} className="text-white" />
           </button>
           <button
+            onClick={handleDelete}
             className="p-3 bg-red-500/80 hover:bg-red-500 rounded-xl backdrop-blur-sm transition-all hover:scale-110"
             title="Delete Project"
           >
@@ -205,6 +221,10 @@ function ProjectList() {
     return matchesSearch && matchesType && matchesStatus;
   });
 
+  const handleProjectDelete = (projectId) => {
+    setProjects(projects.filter(p => p._id !== projectId));
+  };
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 via-green-50/20 to-blue-50/20 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800 p-8">
       <div className="max-w-7xl mx-auto space-y-8">
@@ -301,7 +321,7 @@ function ProjectList() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredProjects.map((project, index) => (
               <div key={project._id} style={{ animationDelay: `${index * 50}ms` }}>
-                <ProjectCard project={project} />
+                <ProjectCard project={project} onDelete={handleProjectDelete} />
               </div>
             ))}
           </div>

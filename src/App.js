@@ -1,4 +1,4 @@
-import React, { Suspense } from 'react';
+import React, { Suspense, useState } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { ErrorBoundary } from 'react-error-boundary';
 import { ToastContainer } from 'react-toastify';
@@ -8,9 +8,11 @@ import { AuthProvider, useAuth } from './context/AuthContext';
 import { SkipLink } from './components/accessibility/SkipLink';
 import Login from './components/Login';
 import Register from './components/Register';
-import Sidebar from './components/Sidebar';
-import Header from './components/Header';
-import Dashboard from './components/Dashboard';
+import PremiumSidebar from './components/premium/PremiumSidebar';
+import PremiumHeader from './components/premium/PremiumHeader';
+import CommandPalette from './components/premium/CommandPalette';
+import PremiumDashboard from './components/premium/PremiumDashboard';
+import AIInsightsPage from './components/premium/AIInsightsPage';
 import ProjectList from './components/ProjectList';
 import ProjectDetails from './components/ProjectDetails';
 import CreateProject from './components/CreateProject';
@@ -19,26 +21,26 @@ import RecommendationDashboard from './components/RecommendationDashboard';
 import Analytics from './components/Analytics';
 
 const LoadingSpinner = () => (
-  <div className="flex flex-col items-center justify-center min-h-screen bg-gradient-to-br from-gray-50 via-green-50/20 to-blue-50/20 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800">
+  <div className="flex flex-col items-center justify-center min-h-screen bg-neutral-50 dark:bg-neutral-950">
     <div className="relative">
-      <div className="animate-spin rounded-full h-16 w-16 border-4 border-gray-200 dark:border-gray-700"></div>
-      <div className="animate-spin rounded-full h-16 w-16 border-4 border-transparent border-t-primary-500 border-r-blue-500 absolute top-0 left-0"></div>
+      <div className="w-16 h-16 border-4 border-neutral-200 dark:border-neutral-800 rounded-full"></div>
+      <div className="absolute top-0 left-0 w-16 h-16 border-4 border-transparent border-t-emerald-500 border-r-emerald-500 rounded-full animate-spin-fast"></div>
     </div>
-    <p className="mt-6 text-gray-600 dark:text-gray-400 font-medium animate-pulse">Loading ArchGreen...</p>
+    <p className="mt-6 text-neutral-600 dark:text-neutral-400 font-medium animate-pulse">Loading ArchGreen...</p>
   </div>
 );
 
 const ErrorFallback = ({ error, resetErrorBoundary }) => (
-  <div className="flex flex-col items-center justify-center min-h-screen bg-gradient-to-br from-red-50 to-orange-50 dark:from-gray-900 dark:to-gray-800 p-4">
-    <div className="max-w-md w-full glass-strong rounded-3xl p-8 shadow-lift-lg animate-scale-in">
+  <div className="flex flex-col items-center justify-center min-h-screen bg-neutral-50 dark:bg-neutral-950 p-4">
+    <div className="max-w-md w-full card-premium p-8 animate-scale-in">
       <div className="w-16 h-16 bg-gradient-to-br from-red-500 to-orange-500 rounded-2xl flex items-center justify-center mx-auto mb-6">
         <span className="text-4xl">⚠️</span>
       </div>
-      <h2 className="text-2xl font-bold text-gray-800 dark:text-white mb-3 text-center">Something went wrong</h2>
-      <p className="text-gray-600 dark:text-gray-400 mb-6 text-center">{error.message}</p>
+      <h2 className="text-2xl font-bold text-neutral-900 dark:text-neutral-50 mb-3 text-center">Something went wrong</h2>
+      <p className="text-neutral-600 dark:text-neutral-400 mb-6 text-center">{error.message}</p>
       <button
         onClick={resetErrorBoundary}
-        className="w-full px-6 py-3 bg-gradient-to-r from-red-600 to-orange-600 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition-all duration-200"
+        className="btn-primary w-full"
       >
         Try again
       </button>
@@ -57,47 +59,47 @@ const PrivateRoute = ({ children }) => {
 };
 
 function App() {
+  const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
+
   return (
     <ErrorBoundary FallbackComponent={ErrorFallback}>
       <AuthProvider>
         <DarkModeProvider>
           <Suspense fallback={<LoadingSpinner />}>
-            <SkipLink targetId="main-content" />
-            <div className="flex h-screen bg-background-light dark:bg-background-dark dark:text-white transition-colors duration-200">
-              <Routes>
-                <Route path="/login" element={<Login />} />
-                <Route path="/register" element={<Register />} />
-                <Route path="/*" element={
-                  <PrivateRoute>
-                    <>
-                      <aside aria-label="Main navigation">
-                        <Sidebar />
-                      </aside>
+            <Routes>
+              <Route path="/login" element={<Login />} />
+              <Route path="/register" element={<Register />} />
+              <Route path="/*" element={
+                <PrivateRoute>
+                  <>
+                    <SkipLink targetId="main-content" />
+                    <div className="flex h-screen bg-neutral-50 dark:bg-neutral-950 transition-colors duration-300">
+                      <PremiumSidebar />
                       <div className="flex-1 flex flex-col overflow-hidden">
-                        <header role="banner">
-                          <Header />
-                        </header>
+                        <PremiumHeader onCommandPaletteOpen={() => setCommandPaletteOpen(true)} />
                         <main 
                           id="main-content" 
                           role="main" 
-                          className="flex-1 overflow-x-hidden overflow-y-auto bg-background-light dark:bg-background-dark"
+                          className="flex-1 overflow-x-hidden overflow-y-auto bg-neutral-50 dark:bg-neutral-950"
                         >
                           <Routes>
-                            <Route path="/" element={<Dashboard />} />
+                            <Route path="/" element={<PremiumDashboard />} />
                             <Route path="/projects" element={<ProjectList />} />
                             <Route path="/projects/new" element={<CreateProject />} />
                             <Route path="/projects/:id" element={<ProjectDetails />} />
                             <Route path="/projects/:id/recommendations" element={<RecommendationDashboard />} />
+                            <Route path="/ai-insights" element={<AIInsightsPage />} />
                             <Route path="/analytics" element={<Analytics />} />
                             <Route path="/settings" element={<Settings />} />
                           </Routes>
                         </main>
                       </div>
-                    </>
-                  </PrivateRoute>
-                } />
-              </Routes>
-            </div>
+                      <CommandPalette isOpen={commandPaletteOpen} onClose={() => setCommandPaletteOpen(false)} />
+                    </div>
+                  </>
+                </PrivateRoute>
+              } />
+            </Routes>
             <ToastContainer
               position="top-right"
               autoClose={3000}
@@ -108,7 +110,8 @@ function App() {
               pauseOnFocusLoss
               draggable
               pauseOnHover
-              theme="colored"
+              theme="dark"
+              toastClassName="glass-strong"
             />
           </Suspense>
         </DarkModeProvider>
