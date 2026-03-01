@@ -28,22 +28,28 @@ ArchGreen has been completely transformed into a **world-class, $100M climate-te
 🌊 **Linear-Level Smoothness** - Buttery 60fps animations throughout  
 📐 **Notion-Level Structure** - Intelligent content organization  
 🌿 **Climate-Tech Elegance** - Nature + technology fusion aesthetic  
-🤖 **LM Studio AI Integration** - Local AI-powered sustainability insights (NEW!)
+🤖 **LM Studio AI Integration** - Local AI-powered sustainability insights with Phi-3.5 Mini (5-15s responses!)  
+🔐 **Complete Auth System** - Secure login/logout with JWT tokens  
+🗑️ **Project Management** - Full CRUD operations with delete functionality
 
 ### Key Features
 
 - ✨ **Premium Glassmorphism** - Soft, layered UI with backdrop blur
-- 🎬 **Cinematic Dashboard** - Mission control for sustainable architecture
+- 🎬 **Cinematic Dashboard** - Mission control with real-time project data
 - ⌘ **Command Palette** - Global search with ⌘K shortcut
-- 🤖 **AI Insights** - LM Studio integration for local AI recommendations
+- 🤖 **AI Insights** - LM Studio integration for local AI recommendations (Phi-3.5 Mini optimized)
 - 🎨 **Design System** - Complete token-based system ([See docs](./DESIGN_SYSTEM.md))
 - 🌙 **Dark Mode First** - Optimized for extended use
 - 📱 **Fully Responsive** - Mobile, tablet, desktop perfection
 - ♿ **WCAG AAA** - Accessibility-first approach
 - 🚀 **60fps Performance** - Hardware-accelerated animations
+- 🔐 **User Profile Menu** - Logout and settings access
+- 🗑️ **Delete Projects** - Remove projects from list or details page
+- 🖼️ **Inline SVG Placeholders** - No external dependencies, works offline
 
 **[📖 View Complete Design System →](./DESIGN_SYSTEM.md)**  
-**[🤖 LM Studio Integration Guide →](./LM_STUDIO_INTEGRATION.md)**
+**[🤖 LM Studio Integration Guide →](./LM_STUDIO_INTEGRATION.md)**  
+**[🔄 Sync Status Report →](./SYNC_STATUS.md)**
 
 ---
 
@@ -86,12 +92,19 @@ ArchGreen is a comprehensive full-stack green building certification helper for 
 - **[See form system docs →](./FORM_SYSTEM_README.md)**
 
 ### 🤖 AI & Intelligence
+- 🤖 **LM Studio Integration** - Local AI with Phi-3.5 Mini (3.8B parameters)
+- ⚡ **Fast Responses** - 5-15 second AI-generated insights
+- 🎯 **Project Analysis** - AI-powered sustainability recommendations
+- � **Interactive Chat** - Ask questions about your projects
+- 🔄 **Auto Model Detection** - Automatically selects fastest available model
+- �️ **Privacy First** - All AI processing happens locally (no cloud)
 - 🤖 **AI-Powered Recommendations** - Advanced recommendation engine with 14+ factors
 - ⚡ **Quick Wins Identification** - Credits achievable in < 1 month
 - 💰 **ROI Scoring** - Cost-benefit analysis for each credit
 - 🎯 **Success Probability** - Calculated success rates based on project data
 - 📊 **Impact Analysis** - Environmental and cost impact calculations
 - **[See AI engine docs →](./AI_RECOMMENDATION_ENGINE_GUIDE.md)**
+- **[See LM Studio setup →](./LM_STUDIO_INTEGRATION.md)**
 
 ### 🖼️ Image Optimization (NEW!)
 - 🚀 **Lazy Loading** - Images load only when needed with Intersection Observer
@@ -102,51 +115,60 @@ ArchGreen is a comprehensive full-stack green building certification helper for 
 - **[See image optimization docs →](./IMAGE_OPTIMIZATION_GUIDE.md)**
 
 ### 🏗️ Project Management
-- 📊 **Dashboard** - Animated hero section with platform metrics
+- 📊 **Real-Time Dashboard** - Live project data with auto-refresh
 - 🏗️ **Project Tracking** - Beautiful card grid with circular progress rings
 - 📝 **Credit Management** - Expandable credit cards with color-coded status
 - 📈 **Progress Visualization** - Gradient progress bars and circular indicators
 - 📋 **Compliance Checklists** - Interactive checklists with animations
-- 💾 **Auto-Save** - Automatic saving every 30 seconds with manual save option (NEW!)
-- 🔔 **Save Indicators** - Visual feedback showing save status and last saved time (NEW!)
-- ⚠️ **Data Protection** - Browser warning when closing with unsaved changes (NEW!)
+- 💾 **Auto-Save** - Automatic saving every 30 seconds with manual save option
+- 🔔 **Save Indicators** - Visual feedback showing save status and last saved time
+- ⚠️ **Data Protection** - Browser warning when closing with unsaved changes
+- 🗑️ **Delete Projects** - Remove projects from list or details page with confirmation
+- 🔄 **Sync Status** - Dashboard updates when projects are deleted
+- 📊 **Empty States** - Beautiful placeholders when no projects exist
 
 ### 🔐 Core Features
 - 🔐 **User Authentication** - JWT-based secure authentication with token management
-- 💾 **MongoDB Database** - Persistent data storage with optimized queries
+- � **User Profile Menu** - Click avatar for settings and logout
+- 🚪 **Logout Functionality** - Secure logout with token cleanup
+- �💾 **MongoDB Database** - Persistent data storage with optimized queries
 - 📑 **Excel Export** - Generate compliance reports
 - 🔄 **Real-time Updates** - Socket.IO integration
 - ☁️ **AWS S3 Integration** - Cloud file storage
 - 🛡️ **Form Validation** - Formik & Yup validation
-- 📊 **Analytics Dashboard** - Comprehensive analytics with 7+ metrics (NEW!)
-- 🔒 **Secure API** - All endpoints properly authenticated and authorized (NEW!)
+- 📊 **Analytics Dashboard** - Comprehensive analytics with 7+ metrics
+- 🔒 **Secure API** - All endpoints properly authenticated and authorized
+- 🖼️ **Offline Images** - Inline SVG placeholders (no external dependencies)
 
 ## Tech Stack
 
 ### Frontend
 - **React 18.2** - UI framework with hooks
-- **React Router v6** - Client-side routing
+- **React Router v6** - Client-side routing with v7 future flags
 - **Tailwind CSS 3.3** - Utility-first styling with custom animations
+- **Framer Motion 10+** - Advanced animations and transitions
 - **Lucide React & Heroicons** - Modern icon libraries
 - **Chart.js & React-Chartjs-2** - Data visualization with gradients
-- **Axios** - HTTP client for API calls
+- **Axios** - HTTP client for API calls with interceptors
 - **Formik & Yup** - Form handling and validation
 - **React Toastify** - Animated toast notifications
 - **Socket.IO Client** - Real-time communication
 - **XLSX** - Excel file generation
-- **Custom Animations** - 11 custom animations (fade, slide, scale, shimmer, float)
+- **Custom Animations** - 20+ custom animations (fade, slide, scale, shimmer, float, glow)
 - **Glassmorphism** - Modern UI effects with backdrop blur
+- **LM Studio Client** - Local AI integration for sustainability insights
 
 ### Backend
 - **Node.js & Express** - Server framework
-- **MongoDB & Mongoose** - Database and ODM
-- **JWT (jsonwebtoken)** - Authentication
+- **MongoDB & Mongoose** - Database and ODM with debug mode
+- **JWT (jsonwebtoken)** - Authentication with token validation
 - **bcryptjs** - Password hashing
 - **Socket.IO** - Real-time features
 - **AWS SDK & S3** - Cloud file storage
 - **Multer** - File upload handling
 - **CORS** - Cross-origin resource sharing
 - **dotenv** - Environment configuration
+- **LM Studio Proxy** - Backend proxy for AI requests (CORS handling)
 
 ## 🚀 Quick Start
 
@@ -157,6 +179,7 @@ ArchGreen is a comprehensive full-stack green building certification helper for 
 - **Node.js 14+** installed
 - **MongoDB** installed and running locally or MongoDB Atlas account
 - **npm** or **yarn** package manager
+- **LM Studio** (optional, for AI features) - Download from [lmstudio.ai](https://lmstudio.ai)
 - **AWS Account** (optional, for S3 file storage)
 - **Modern Browser** (Chrome, Firefox, Safari, or Edge - latest 2 versions)
 
@@ -240,11 +263,19 @@ npm start
 - If you see 400/500 errors, the backend is not running!
 
 9. **Explore the new UI! 🎉**
-- Check out the animated dashboard
+- Check out the animated dashboard with real project data
 - Try the collapsible sidebar
 - Create a project with the multi-step wizard
 - Toggle dark mode
 - Experience smooth 60fps animations throughout
+- Click your profile avatar (top right) to access logout
+- Try the AI Insights page (requires LM Studio)
+
+10. **(Optional) Setup LM Studio for AI Features:**
+- Download and install [LM Studio](https://lmstudio.ai)
+- Load a model (recommended: Phi-3.5 Mini for speed)
+- Start the local server on port 1234
+- See [LM_STUDIO_INTEGRATION.md](./LM_STUDIO_INTEGRATION.md) for details
 
 ## Available Scripts
 
@@ -330,7 +361,38 @@ archgreen/
 │   └── FINAL_STATUS.md       # Final status report
 \`\`\`
 
-## 🆕 Latest Features (v2.0)
+## 🆕 Latest Features (v2.5)
+
+### 🤖 LM Studio AI Integration (NEW!)
+Local AI-powered sustainability insights:
+- **Fast Responses** - 5-15 seconds with Phi-3.5 Mini (3.8B)
+- **Project Analysis** - AI-generated recommendations
+- **Interactive Chat** - Ask questions about sustainability
+- **Auto Model Detection** - Picks fastest available model
+- **Privacy First** - All processing happens locally
+- **Multiple Models** - Supports Phi-3.5, Qwen, Mistral, and more
+
+**How it works:**
+1. Install LM Studio and load a model
+2. Start local server (port 1234)
+3. Navigate to AI Insights page
+4. Select a project and click "Generate Insights"
+5. Get AI-powered recommendations in seconds!
+
+### 🔐 Enhanced Authentication (NEW!)
+Complete auth system with logout:
+- **User Profile Menu** - Click avatar in top right
+- **Logout Button** - Secure logout with token cleanup
+- **Session Management** - Stay logged in across sessions
+- **Auto-redirect** - Logged-in users go straight to dashboard
+
+### 🗑️ Project Management (NEW!)
+Full CRUD operations:
+- **Delete from List** - Hover over project card, click trash icon
+- **Delete from Details** - Delete button in project details page
+- **Confirmation Dialog** - Prevents accidental deletions
+- **Real-time Sync** - Dashboard updates immediately
+- **Empty States** - Beautiful placeholders when no projects
 
 ### 💾 Auto-Save System
 Never lose your work again! The new auto-save system:
@@ -477,6 +539,12 @@ vercel
 - `POST /api/recommendations/:projectId/accept` - Accept and add recommended credit (protected)
 - `GET /api/recommendations/stats` - Get recommendation statistics (protected)
 
+### LM Studio Integration (NEW! 🤖)
+- `GET /api/lm-studio/health` - Check LM Studio connection status
+- `GET /api/lm-studio/test` - Test LM Studio with simple completion
+- `POST /api/lm-studio/chat` - Send chat message to AI
+- `POST /api/lm-studio/insights` - Generate project sustainability insights
+
 ## ✅ Completed Features
 
 - [x] Backend integration
@@ -490,10 +558,16 @@ vercel
 - [x] **Responsive design** ✨
 - [x] **Accessibility (WCAG AA)** ✨
 - [x] **AI-powered recommendations** 🤖
-- [x] **Auto-save system** 💾 (NEW!)
-- [x] **Analytics dashboard** 📊 (NEW!)
-- [x] **Advanced form system** 📋 (NEW!)
-- [x] **Image optimization** 🖼️ (NEW!)
+- [x] **Auto-save system** 💾
+- [x] **Analytics dashboard** 📊
+- [x] **Advanced form system** 📋
+- [x] **Image optimization** 🖼️
+- [x] **LM Studio AI integration** 🤖 (NEW!)
+- [x] **User profile menu with logout** 🔐 (NEW!)
+- [x] **Delete projects functionality** 🗑️ (NEW!)
+- [x] **Real-time dashboard sync** 🔄 (NEW!)
+- [x] **Inline SVG placeholders** 🖼️ (NEW!)
+- [x] **React Router v7 compatibility** ⚡ (NEW!)
 
 ## 🚀 Future Enhancements
 
